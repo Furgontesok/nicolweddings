@@ -103,14 +103,11 @@ export default function AdminAjanlatok() {
   }
 
   async function create(e: React.FormEvent) {
-    e.preventDefault();
-    if (!supabase) { alert("Supabase nincs konfigurálva"); return; }
-    setSaving(true);
+    e.preventDefault(); if (!supabase) return; setSaving(true);
     const baseSlug = toSlug(form.couple_name);
     const { data: existing } = await supabase.from("proposals").select("token").like("token", `${baseSlug}%`);
     const token = existing && existing.length > 0 ? `${baseSlug}-${existing.length + 1}` : baseSlug;
-    const { data, error } = await supabase.from("proposals").insert({ ...form, token, custom_note_en: form.custom_note_en || null }).select().single();
-    if (error) { alert("Hiba: " + error.message); setSaving(false); return; }
+    const { data } = await supabase.from("proposals").insert({ ...form, token, custom_note_en: form.custom_note_en || null }).select().single();
     if (data) { setNewToken(data.token); setForm(emptyForm); setShowForm(false); load(); }
     setSaving(false);
   }
