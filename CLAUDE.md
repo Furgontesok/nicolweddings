@@ -21,11 +21,10 @@ Magyar nyelvű projekt, a felhasználó magyarul kommunikál. Rövid, lényegre 
 - **ParallaxImage komponens jóváhagyott beállításai:** magasság `h-[75vh]`, parallax erősség `center * 0.2`, `scale(1.15)`, `objectPosition: "center 70%"`.
 - **Italianno (script) font, `&` és `and` szó:** a böngésző összevonja a normál szóközöket, ezért az `&` és az `and` után 2 db non-breaking space (U+00A0) kell, nem 3 és nem normál szóköz. Például: `name.replace(" & ", " &  ")`, ahol a végén 1 normál és 2 non-breaking space áll. A fájlba Python bytes-szal írd (`\xc2\xa0`), mert az Edit tool nem kezeli jól a láthatatlan karaktereket.
 
-## Domain élesítés (nicolweddings.hu): FOLYAMATBAN, a felhasználó később folytatja
-- A `nicolweddings.hu` és `www.nicolweddings.hu` hozzá van adva a Vercel projekthez. A Vercel elvárt A rekordja mindkettőhöz: `76.76.21.21`.
-- A domain a Rackforest DNS-ében van. Az A rekord a felmérés idején `75.101.134.27` volt (egy Showit oldal), nincs MX rekord, vagyis email-fiók nincs a domainen.
-- Hátralévő lépések (a felhasználó végzi a Rackforest DNS panelen): az A rekordok átírása `76.76.21.21`-re mindkét névnél, várni a DNS terjedésre, ellenőrizni az új oldalt élesben (ajánlatok, admin, blog), és CSAK UTÁNA lemondani a Showit előfizetést (hogy legyen tartalék).
-- Mielőtt ebből indulsz, ellenőrizd újra: `dig nicolweddings.hu`, mert a DNS állapot azóta változhatott.
+## Domain (nicolweddings.hu): ÉLESBEN, a Vercel szolgálja ki
+- A `nicolweddings.hu` és a `www.nicolweddings.hu` a Vercel `nicolweddings` projektre mutat (ellenőrizve: a DNS a Vercelre vezet, a szerver válasza Vercel). Az új, Claude-dal készített oldal fut élesben, a régi Showit oldalt kiváltotta.
+- A domain a Rackforest DNS-ében van. Email-fiók a domainen nincs (nincs MX rekord), ezért DNS változtatásnál ezt figyelembe kell venni.
+- Minden `git push` a `main` ágra azonnal az éles oldalt frissíti, ezért óvatosan pusholj.
 
 ## Vercel Hobby csomag
 Havi limitek (a fiókra összesítve): 100 GB sávszélesség, 1 millió function hívás. A Hobby csomag a Vercel feltételei szerint nem kereskedelmi használatra való. Ha a felhasználó költségekről vagy limitről kérdez, említsd meg, de fizetős csomagváltást ne kezdeményezz kérdezés nélkül.
