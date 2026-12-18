@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Kevesebb képváltozat és hosszú gyorsítótár, hogy a Vercel képoptimalizálási keret (cache writes) ne fogyjon el.
+    minimumCacheTTL: 31536000,
+    deviceSizes: [640, 828, 1080, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
